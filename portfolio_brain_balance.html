@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GAVIN — Portfolio</title>
+  <meta name="description" content="Portfolio Gavin — Junior Programmer. Web development, UI engineering, and creative coding." />
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --ring: 0 0 0 8px rgba(14,165,233,.12) inset }
+    html { scroll-behavior:smooth }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif }
+    .glass { backdrop-filter:saturate(140%) blur(10px); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18) }
+    .shadow-soft { box-shadow: 0 10px 30px rgba(2, 6, 23, .12) }
+    .ring-soft:focus-visible { box-shadow: var(--ring) }
+    @keyframes float { from{transform:translateY(0)} 50%{transform:translateY(-8px)} to{transform:translateY(0)} }
+    .float { animation: float 6s ease-in-out infinite }
+    .fade-up { opacity:0; transform: translateY(12px); animation: fadeUp .7s .1s forwards ease }
+    @keyframes fadeUp { to { opacity:1; transform:none } }
+    .logo-strip svg { filter:grayscale(1) contrast(1.1) opacity(.75); transition:.3s }
+    .logo-strip svg:hover { filter:none; opacity:1; transform:translateY(-2px) }
+    .tag { border:1px solid rgba(148,163,184,.25); background:rgba(148,163,184,.08) }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 selection:bg-sky-300 selection:text-slate-900">
+
+  <!-- Top nav -->
+  <header class="fixed inset-x-0 top-0 z-40">
+    <div class="mx-auto max-w-7xl px-6">
+      <nav class="mt-4 flex items-center justify-between rounded-2xl glass px-4 py-3 shadow-soft">
+        <a href="#home" class="flex items-center gap-2 group">
+          <span class="inline-block h-8 w-8 rounded-xl bg-gradient-to-br from-sky-400 via-fuchsia-500 to-purple-600"></span>
+          <span class="font-extrabold tracking-tight">GAVIN</span>
+        </a>
+        <div class="hidden gap-6 md:flex">
+          <a href="#work" class="opacity-80 hover:opacity-100">Works</a>
+          <a href="#services" class="opacity-80 hover:opacity-100">Services</a>
+          <a href="#about" class="opacity-80 hover:opacity-100">About</a>
+          <a href="#contact" class="opacity-80 hover:opacity-100">Contact</a>
+        </div>
+        <a href="#contact" class="rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-sky-400 ring-soft">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="pt-36">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid items-center gap-10 md:grid-cols-2">
+        <div class="fade-up">
+          <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-400/10 px-3 py-1 text-xs uppercase tracking-wider text-sky-300">
+            Available for freelance
+          </p>
+          <h1 class="text-4xl font-extrabold leading-tight sm:text-5xl">
+            Hi, I’m <span class="bg-gradient-to-r from-sky-400 via-fuchsia-500 to-purple-500 bg-clip-text text-transparent">Gavin</span> —
+            <span class="block text-slate-300">this is a story about me</span>
+          </h1>
+          <p class="mt-4 max-w-xl text-slate-300/90">
+            I build fast, modern websites and interactive UI. Clean code, crisp design, and measurable results.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="tag rounded-xl px-3 py-1 text-xs">HTML</span>
+            <span class="tag rounded-xl px-3 py-1 text-xs">CSS / Tailwind</span>
+            <span class="tag rounded-xl px-3 py-1 text-xs">JavaScript</span>
+            <span class="tag rounded-xl px-3 py-1 text-xs">UI/UX</span>
+          </div>
+          <div class="mt-8 flex items-center gap-3">
+            <a href="#work" class="rounded-xl bg-sky-500 px-5 py-3 font-semibold text-slate-900 hover:bg-sky-400 ring-soft">See My Work</a>
+            <a href="#contact" class="rounded-xl border border-slate-700 px-5 py-3 font-semibold hover:border-slate-500 ring-soft">Contact</a>
+          </div>
+        </div>
+
+        <div class="relative h-[380px] sm:h-[460px]">
+          <div class="absolute -inset-2 rounded-[28px] bg-gradient-to-tr from-sky-500/10 via-fuchsia-500/10 to-purple-500/10 blur-2xl"></div>
+          <div class="relative grid h-full place-items-center rounded-[28px] bg-slate-900/40 p-4 glass shadow-soft">
+            <!-- GANTI profile.jpg dengan fotomu -->
+            <img src="assets/image-removebg-preview.png" alt="Foto Gavin" class="float h-64 w-64 rounded-full object-cover ring-4 ring-white/5 sm:h-80 sm:w-80" />
+            <p class="mt-4 text-sm text-slate-400">*Tip: pakai foto close-up background bersih*</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client logos -->
+      <div class="logo-strip mt-14 flex flex-wrap items-center justify-center gap-10 opacity-90">
+        <!-- Google -->
+        <svg width="96" viewBox="0 0 256 262" xmlns="http://www.w3.org/2000/svg" aria-label="Google"><path fill="#4285F4" d="M255.9 133.5c0-10.3-.9-20.1-2.6-29.6H130v56h71.9c-3.1 17-12.6 31.3-26.9 40.9v33.9h43.5c25.5-23.5 40.4-58.2 40.4-100.2z"/><path fill="#34A853" d="M130 261.1c36.5 0 67.2-12.1 89.6-33l-43.5-33.9c-12.1 8.1-27.6 12.9-46.1 12.9-35.4 0-65.5-23.8-76.2-55.9H8.7v35.2c22.3 44.2 68.3 74.7 121.3 74.7z"/><path fill="#FBBC05" d="M53.8 151.2c-2.8-8.4-4.4-17.3-4.4-26.5s1.6-18.1 4.4-26.5V62.9H8.7C-2.9 84.9-2.9 112.1 8.7 134.1l45.1 17.1z"/><path fill="#EA4335" d="M130 50.4c19.9 0 37.7 6.9 51.7 20.5l38.7-38.7C197.1 11.6 166.5 0 130 0 77 0 31 30.5 8.7 74.7l45.1 35c10.7-32.1 40.8-59.3 76.2-59.3z"/></svg>
+        <!-- YouTube -->
+        <svg width="96" viewBox="0 0 576 512" aria-label="YouTube" xmlns="http://www.w3.org/2000/svg"><path fill="#FF0000" d="M549.7 124.1c-6.3-23.8-24.9-42.5-48.6-48.8C458.8 64 288 64 288 64s-170.8 0-213.1 11.3c-23.7 6.3-42.3 25-48.6 48.8C15 166.4 15 256 15 256s0 89.6 11.3 131.9c6.3 23.8 24.9 42.5 48.6 48.8C117.2 448 288 448 288 448s170.8 0 213.1-11.3c23.7-6.3 42.3-25 48.6-48.8C561 345.6 561 256 561 256s0-89.6-11.3-131.9z"/><path fill="#fff" d="M232 336V176l144 80-144 80z"/></svg>
+        <!-- Apple -->
+        <svg width="84" viewBox="0 0 815 1000" aria-label="Apple" xmlns="http://www.w3.org/2000/svg"><path fill="#A3A3A3" d="M788 784c-14 31-30 57-48 80-25 32-46 54-66 66-26 16-54 24-85 24-21 0-46-6-74-18-29-12-56-18-81-18-26 0-54 6-85 18-30 12-54 18-73 18-31 0-59-8-86-24-21-12-43-35-67-66-29-37-52-80-69-130-19-54-29-106-29-155 0-57 12-106 36-148 19-34 45-61 77-81s67-31 104-31c20 0 46 7 77 19s53 19 68 19c12 0 34-6 64-19 34-13 63-19 88-19 65 0 115 25 151 74-60 36-90 87-90 152 0 50 18 92 54 126 16 15 35 27 56 34-5 14-10 26-16 37zM561 0c0 43-16 83-48 119-39 45-87 72-139 68-1-6-1-12-1-18 0-41 18-84 49-118 16-18 36-34 59-46s45-18 65-19c1 5 2 9 2 14z"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Works -->
+  <section id="work" class="scroll-mt-24">
+    <div class="mx-auto max-w-7xl px-6 pt-24">
+      <div class="mb-6 flex items-end justify-between">
+        <h2 class="text-2xl font-extrabold">Selected Works</h2>
+        <a href="#contact" class="text-sky-400 hover:text-sky-300">Request case study →</a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Project 1 -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <!-- GANTI src di bawah dengan gambar/screenshot project-mu -->
+            <img src="assets/fotodua.jpg" alt="Project 1" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Dashboard Analytics</h3>
+          <p class="mt-1 text-sm text-slate-400">SPA dashboard with charts, auth, and API integration.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">HTML</span>
+            <span class="tag rounded-lg px-2 py-1">Tailwind</span>
+            <span class="tag rounded-lg px-2 py-1">JavaScript</span>
+          </div>
+        </article>
+
+        <!-- Project 2 (pakai gambar infografis yang kamu kirim kalau mau) -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <img src="assets/fotosatu.jpg" alt="Infografis Otak Kiri Kanan" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Creative Infographic</h3>
+          <p class="mt-1 text-sm text-slate-400">Clean, balanced, and brand-ready infographic design.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">Figma</span>
+            <span class="tag rounded-lg px-2 py-1">Illustration</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <img src="assets/fototiga.jpg" alt="Project 3" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Landing Page Performer</h3>
+          <p class="mt-1 text-sm text-slate-400">High-converting landing with A/B tested sections.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">SEO</span>
+            <span class="tag rounded-lg px-2 py-1">Optimization</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  11
+  <!-- Selected Works -->
+  <section id="work" class="scroll-mt-24">
+    <div class="mx-auto max-w-7xl px-6 pt-24">
+      <div class="mb-6 flex items-end justify-between">
+        <h2 class="text-2xl font-extrabold">Selected Works</h2>
+        <a href="#contact" class="text-sky-400 hover:text-sky-300">Request case study →</a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Project 1 -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <!-- GANTI src di bawah dengan gambar/screenshot project-mu -->
+            <img src="assets/WhatsApp Image 2025-08-13 at 04.51.27_e5294d33.jpg" alt="Project 1" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Dashboard Analytics</h3>
+          <p class="mt-1 text-sm text-slate-400">SPA dashboard with charts, auth, and API integration.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">HTML</span>
+            <span class="tag rounded-lg px-2 py-1">Tailwind</span>
+            <span class="tag rounded-lg px-2 py-1">JavaScript</span>
+          </div>
+        </article>
+
+        <!-- Project 2 (pakai gambar infografis yang kamu kirim kalau mau) -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <img src="assets/WhatsApp Image 2025-08-13 at 04.51.00_f144cc0a.jpg" alt="Infografis Otak Kiri Kanan" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Creative Infographic</h3>
+          <p class="mt-1 text-sm text-slate-400">Clean, balanced, and brand-ready infographic design.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">Figma</span>
+            <span class="tag rounded-lg px-2 py-1">Illustration</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <img src="assets/WhatsApp Image 2025-08-13 at 04.51.46_1a435919.jpg" alt="Project 3" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Landing Page Performer</h3>
+          <p class="mt-1 text-sm text-slate-400">High-converting landing with A/B tested sections.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">SEO</span>
+            <span class="tag rounded-lg px-2 py-1">Optimization</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Selected Works -->
+  <section id="work" class="scroll-mt-24">
+    <div class="mx-auto max-w-7xl px-6 pt-24">
+      <div class="mb-6 flex items-end justify-between">
+        <h2 class="text-2xl font-extrabold">Selected Works</h2>
+        <a href="#contact" class="text-sky-400 hover:text-sky-300">Request case study →</a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Project 1 -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <!-- GANTI src di bawah dengan gambar/screenshot project-mu -->
+            <img src="assets/WhatsApp Image 2025-08-13 at 04.52.16_f85221fa.jpg" alt="Project 1" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Dashboard Analytics</h3>
+          <p class="mt-1 text-sm text-slate-400">SPA dashboard with charts, auth, and API integration.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">HTML</span>
+            <span class="tag rounded-lg px-2 py-1">Tailwind</span>
+            <span class="tag rounded-lg px-2 py-1">JavaScript</span>
+          </div>
+        </article>
+
+        <!-- Project 2 (pakai gambar infografis yang kamu kirim kalau mau) -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <img src="assets/WhatsApp Image 2025-08-13 at 04.52.37_4673b61f.jpg" alt="Infografis Otak Kiri Kanan" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Creative Infographic</h3>
+          <p class="mt-1 text-sm text-slate-400">Clean, balanced, and brand-ready infographic design.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">Figma</span>
+            <span class="tag rounded-lg px-2 py-1">Illustration</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="group rounded-2xl bg-slate-900/40 p-4 glass shadow-soft">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl border border-slate-800/60">
+            <img src="assets/WhatsApp Image 2025-08-13 at 04.59.39_1ad8e93c.jpg" alt="Project 3" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+          </div>
+          <h3 class="mt-3 font-semibold">Landing Page Performer</h3>
+          <p class="mt-1 text-sm text-slate-400">High-converting landing with A/B tested sections.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">
+            <span class="tag rounded-lg px-2 py-1">SEO</span>
+            <span class="tag rounded-lg px-2 py-1">Optimization</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="scroll-mt-24">
+    <div class="mx-auto max-w-7xl px-6 pt-24">
+      <h2 class="text-2xl font-extrabold">Services</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl bg-slate-900/40 p-6 glass shadow-soft">
+          <h3 class="font-semibold">Website Development</h3>
+          <p class="mt-2 text-sm text-slate-400">Responsive, fast, and maintainable sites.</p>
+          <ul class="mt-3 list-disc pl-5 text-sm text-slate-300/90">
+            <li>Company profile & landing page</li>
+            <li>Portfolio, blog, mini-apps</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-slate-900/40 p-6 glass shadow-soft">
+          <h3 class="font-semibold">UI/UX & Design</h3>
+          <p class="mt-2 text-sm text-slate-400">Clean visuals that support business goals.</p>
+          <ul class="mt-3 list-disc pl-5 text-sm text-slate-300/90">
+            <li>Wireframe & prototype</li>
+            <li>Component systems</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-slate-900/40 p-6 glass shadow-soft">
+          <h3 class="font-semibold">Optimization</h3>
+          <p class="mt-2 text-sm text-slate-400">Accessibility, SEO, and performance tuning.</p>
+          <ul class="mt-3 list-disc pl-5 text-sm text-slate-300/90">
+            <li>Lighthouse 90+ target</li>
+            <li>Clean, documented code</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="scroll-mt-24">
+    <div class="mx-auto max-w-7xl px-6 pt-24">
+      <div class="grid gap-8 md:grid-cols-[1.2fr_.8fr] items-center">
+        <div>
+          <h2 class="text-2xl font-extrabold">About Me</h2>
+          <p class="mt-3 text-slate-300/90">
+            I’m a junior programmer passionate about frontend craft. I focus on clean UI,
+            semantic HTML, modern CSS, and JavaScript best practices.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <span class="tag rounded-xl px-3 py-1 text-xs">Semantic HTML</span>
+            <span class="tag rounded-xl px-3 py-1 text-xs">Accessible UI</span>
+            <span class="tag rounded-xl px-3 py-1 text-xs">Performance</span>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-slate-900/40 p-6 glass shadow-soft">
+          <h3 class="font-semibold">Highlights</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300/90">
+            <li>Worked with <b>Google</b>, <b>YouTube</b>, and <b>Apple</b> style projects.</li>
+            <li>Builds quick prototypes and pixel-perfect pages.</li>
+            <li>Communicates clearly with clients and teams.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="scroll-mt-24">
+    <div class="mx-auto max-w-7xl px-6 pt-24 pb-24">
+      <div class="rounded-3xl bg-gradient-to-r from-sky-500/10 via-fuchsia-500/10 to-purple-500/10 p-8 md:p-12 shadow-soft border border-slate-800/60">
+        <h2 class="text-2xl font-extrabold">Let’s build something great</h2>
+        <p class="mt-2 text-slate-300/90">Kirim brief atau ide proyekmu, aku siap bantu dari konsep sampai launch.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="mailto:hello@gavin.dev" class="rounded-xl bg-sky-500 px-5 py-3 font-semibold text-slate-900 hover:bg-sky-400">Email Me</a>
+          <a href="https://wa.me/6281234567890" class="rounded-xl border border-slate-700 px-5 py-3 font-semibold hover:border-slate-500">WhatsApp</a>
+          <a href="https://github.com/" class="rounded-xl border border-slate-700 px-5 py-3 font-semibold hover:border-slate-500">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-800/60 py-8 text-center text-slate-400">
+    © <span id="y"></span> Gavin — Made with clean HTML, Tailwind, and love.
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
